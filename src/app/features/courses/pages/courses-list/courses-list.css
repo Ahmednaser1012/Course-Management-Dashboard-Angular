@@ -1,0 +1,16 @@
+
+:host ::ng-deep .p-select {
+  border-radius: var(--radius-lg);
+  border-color: var(--color-border);
+  box-shadow: none;
+
+}
+
+:host ::ng-deep .p-select:hover {
+  border-color: var(--color-primary);
+}
+
+:host ::ng-deep .p-select.p-focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px var(--color-primary-100);
+}

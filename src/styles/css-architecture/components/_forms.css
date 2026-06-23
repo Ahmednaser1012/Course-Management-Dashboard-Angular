@@ -1,0 +1,131 @@
+/* Premium Form Control Styling */
+.p-inputtext,
+.p-inputnumber-input,
+.p-select,
+textarea.p-inputtext {
+  border: 1px solid var(--color-border-strong) !important;
+  border-radius: var(--radius-lg) !important;
+  background-color: var(--color-surface) !important;
+  color: var(--color-text-primary) !important;
+  min-height: 3rem;
+  font-size: 1rem !important;
+  font-family: inherit;
+  transition: all 0.2s ease;
+  box-shadow: var(--shadow-sm);
+}
+
+.p-inputtext::placeholder {
+  color: var(--color-text-tertiary) !important;
+}
+
+/* Fix RTL and padding without breaking Tailwind or inline styles */
+/* Removed !important so that inline [style.paddingRight] can override this */
+.p-inputtext,
+.p-inputnumber-input {
+  padding: 0.75rem 1rem;
+}
+
+/* Specific to Textarea */
+textarea.p-inputtext {
+  min-height: 8rem !important;
+  resize: vertical;
+}
+
+.p-select {
+  display: flex !important;
+  align-items: center !important;
+}
+
+.p-select .p-select-label {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex: 1;
+  padding: 0 1rem;
+}
+
+
+.p-paginator .p-select {
+  min-height: 2.5rem !important;
+  border-radius: var(--radius-md) !important;
+  box-shadow: none !important;
+  margin: 0 0.5rem;
+}
+
+.p-paginator .p-select .p-select-label {
+  padding: 0 0.5rem;
+  justify-content: center;
+}
+
+/* Hover States */
+.p-inputtext:enabled:hover,
+.p-inputnumber-input:enabled:hover,
+.p-select:not(.p-disabled):hover {
+  border-color: var(--color-primary) !important;
+}
+
+/* Focus States */
+.p-inputtext:enabled:focus,
+.p-inputnumber-input:enabled:focus,
+.p-select.p-focus,
+.p-select:focus-within {
+  border-color: var(--color-primary) !important;
+  box-shadow: 0 0 0 3px var(--color-primary-100) !important;
+  outline: none !important;
+}
+
+/* Validation Styling */
+.ng-invalid.ng-touched.p-inputtext,
+.ng-invalid.ng-touched>.p-inputtext,
+.ng-invalid.ng-touched>.p-select,
+.ng-invalid.ng-touched>.p-inputnumber>.p-inputtext {
+  border-color: var(--color-danger) !important;
+}
+
+/* Select Overlay Options Styling (Fixing the zero padding inside dropdown) */
+.p-select-overlay,
+.p-dropdown-panel {
+  background: var(--color-surface) !important;
+  border: 1px solid var(--color-border-strong) !important;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: var(--shadow-xl) !important;
+  padding: 0.5rem !important;
+  margin-top: 0.25rem;
+}
+
+.p-select-list,
+.p-dropdown-items {
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.p-select-option,
+.p-dropdown-item {
+  padding: 0.75rem 1rem !important;
+  border-radius: var(--radius-md) !important;
+  margin-bottom: 0.125rem !important;
+  transition: all 0.2s ease;
+  color: var(--color-text-primary) !important;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.p-select-option:last-child,
+.p-dropdown-item:last-child {
+  margin-bottom: 0 !important;
+}
+
+.p-select-option:hover,
+.p-dropdown-item:hover,
+.p-select-option.p-focus {
+  background-color: var(--color-primary-50) !important;
+  color: var(--color-primary-600) !important;
+}
+
+.p-select-option.p-select-option-selected,
+.p-dropdown-item.p-highlight {
+  background-color: var(--color-primary-100) !important;
+  color: var(--color-primary-700) !important;
+  font-weight: 600;
+}

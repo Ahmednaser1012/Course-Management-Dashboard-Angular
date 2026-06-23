@@ -1,0 +1,24 @@
+<div class="flex flex-col gap-2 w-full">
+  @if (label) {
+    <label class="font-medium text-[var(--color-text-primary)]">{{ label }}</label>
+  }
+  <div class="relative w-full">
+    @if (icon) {
+      <i [class]="'pi pi-' + icon + ' absolute top-1/2 -translate-y-1/2 text-gray-400 right-3 z-10'"></i>
+    }
+    <input 
+      [type]="type" 
+      pInputText 
+      [(ngModel)]="value"
+      (ngModelChange)="onChange($event)"
+      (blur)="onTouched()"
+      [placeholder]="placeholder" 
+      [disabled]="disabled"
+      class="w-full"
+      [style.paddingRight]="icon ? '2.5rem' : '1rem'"
+      [style.paddingLeft]="'1rem'" />
+  </div>
+  @if (error) {
+    <small class="text-red-500">{{ error }}</small>
+  }
+</div>

@@ -1,0 +1,9 @@
+@import './base/_reset.css';
+@import './base/_global.css';
+@import './base/_accessibility.css';
+@import './layout/_container.css';
+@import './components/_scrollbar.css';
+@import './components/_forms.css';
+@import './vendors/_overrides.css';
+@import './rtl/_rtl.css';
+@import 'primeicons/primeicons.css';

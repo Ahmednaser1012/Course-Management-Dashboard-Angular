@@ -1,0 +1,7 @@
+.card:hover {
+  box-shadow: var(--shadow-lg);
+}
+
+.grid>div:hover {
+  transform: translateY(-2px);
+}

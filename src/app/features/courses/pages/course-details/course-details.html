@@ -1,0 +1,45 @@
+<div class="page-container p-4 md:p-6">
+  <div class="mb-6 flex justify-start">
+    <app-button label="العودة للدورات" icon="chevronLeft" iconPosition="end" variant="ghost" (pressed)="goBack()"></app-button>
+  </div>
+
+  @if (isLoading()) {
+    <app-skeleton type="details"></app-skeleton>
+  } @else if (course()) {
+    <div class="card p-4 md:p-8 bg-[var(--color-surface)] rounded-[var(--radius-xl)] shadow-[var(--shadow-md)] border border-[var(--color-border)]">
+      <div class="flex flex-col md:flex-row justify-between items-start gap-4 mb-8">
+        <div>
+          <h2 class="text-3xl font-bold text-[var(--color-text-primary)] mb-2">{{ course()?.courseName }}</h2>
+          <p class="text-[var(--color-text-secondary)] text-lg">بواسطة {{ course()?.instructorName }}</p>
+        </div>
+        <p-tag [value]="course()?.status" [severity]="getSeverity(course()?.status)"></p-tag>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        <div class="p-4 bg-[var(--color-primary-50)] rounded-lg">
+          <p class="text-sm text-[var(--color-text-secondary)] mb-1">التصنيف</p>
+          <p class="font-semibold text-[var(--color-text-primary)] text-lg">{{ course()?.category }}</p>
+        </div>
+        <div class="p-4 bg-[var(--color-primary-50)] rounded-lg">
+          <p class="text-sm text-[var(--color-text-secondary)] mb-1">المدة</p>
+          <p class="font-semibold text-[var(--color-text-primary)] text-lg">{{ course()?.duration }} ساعة</p>
+        </div>
+        <div class="p-4 bg-[var(--color-primary-50)] rounded-lg">
+          <p class="text-sm text-[var(--color-text-secondary)] mb-1">السعر</p>
+          <p class="font-semibold text-emerald-600 text-lg">${{ course()?.price }}</p>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="text-xl font-bold text-[var(--color-text-primary)] mb-4">الوصف</h3>
+        <p class="text-[var(--color-text-secondary)] leading-relaxed">
+          {{ course()?.description || 'لا يوجد وصف.' }}
+        </p>
+      </div>
+      
+      <div class="mt-8 pt-6 border-t border-[var(--color-border)] text-sm text-[var(--color-text-tertiary)]">
+        تاريخ الإنشاء: {{ course()?.createdDate | date:'mediumDate' }}
+      </div>
+    </div>
+  }
+</div>

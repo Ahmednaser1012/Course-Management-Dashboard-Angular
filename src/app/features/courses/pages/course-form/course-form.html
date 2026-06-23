@@ -1,0 +1,68 @@
+<div class="page-container p-4 md:p-6">
+  <div class="mb-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+    <h2 class="text-2xl font-bold text-[var(--color-text-primary)]">
+      {{ isEditMode() ? 'تعديل الدورة' : 'إضافة دورة جديدة' }}
+    </h2>
+    <app-button label="رجوع" variant="ghost" (pressed)="goBack()" icon="chevronLeft" iconPosition="end"></app-button>
+  </div>
+
+  @if (isLoading()) {
+    <app-skeleton type="form"></app-skeleton>
+  } @else {
+  <div
+    class="card p-4 md:p-8 bg-[var(--color-surface)] rounded-[var(--radius-xl)] shadow-[var(--shadow-sm)] border border-[var(--color-border)]">
+    <form [formGroup]="courseForm" (ngSubmit)="onSubmit()" class="flex flex-col gap-6">
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <app-input formControlName="courseName" label="اسم الدورة *" placeholder="أدخل اسم الدورة"
+          [error]="getCourseNameError()">
+        </app-input>
+
+        <app-input formControlName="instructorName" label="اسم المدرب *" placeholder="أدخل اسم المدرب"
+          [error]="isFieldInvalid('instructorName') ? 'اسم المدرب مطلوب.' : null">
+        </app-input>
+
+        <app-input formControlName="category" label="التصنيف *" placeholder="مثال: برمجة، تصميم"
+          [error]="isFieldInvalid('category') ? 'التصنيف مطلوب.' : null">
+        </app-input>
+
+        <app-select formControlName="status" label="الحالة *" [options]="statusOptions">
+        </app-select>
+
+        <div class="flex flex-col gap-2">
+          <label class="font-medium text-[var(--color-text-primary)]">المدة (ساعات) *</label>
+          <p-inputNumber formControlName="duration" inputId="minmax" mode="decimal" [min]="1" styleClass="w-full"
+            [showButtons]="true"></p-inputNumber>
+          @if (isFieldInvalid('duration')) {
+          <small class="text-red-500">يجب أن تكون المدة ساعة واحدة على الأقل.</small>
+          }
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <label class="font-medium text-[var(--color-text-primary)]">السعر ($) *</label>
+          <p-inputNumber formControlName="price" inputId="currency" mode="currency" currency="USD" locale="en-US"
+            [min]="0" styleClass="w-full"></p-inputNumber>
+          @if (isFieldInvalid('price')) {
+          <small class="text-red-500">السعر لا يمكن أن يكون سالباً.</small>
+          }
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-2">
+        <label class="font-medium text-[var(--color-text-primary)]">الوصف</label>
+        <textarea pTextarea formControlName="description" rows="5" placeholder="أدخل وصف الدورة..."
+          class="w-full"></textarea>
+        @if (isFieldInvalid('description')) {
+          <small class="text-red-500">لا يمكن أن يتجاوز الوصف 500 حرف.</small>
+        }
+      </div>
+
+      <div class="flex justify-end mt-4">
+        <app-button type="submit" [label]="isEditMode() ? 'تحديث الدورة' : 'إضافة الدورة'" variant="primary"
+          [icon]="isSaving() ? 'spinner' : 'save'" [loading]="isSaving()">
+        </app-button>
+      </div>
+    </form>
+  </div>
+  }
+</div>

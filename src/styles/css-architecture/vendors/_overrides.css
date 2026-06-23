@@ -1,0 +1,75 @@
+.btn,
+.p-button {
+  font-family: var(--font-body);
+}
+
+.card,
+.p-card {
+  border-radius: var(--radius-xl);
+}
+
+:where(.p-inputtext) {
+  border-radius: var(--radius-lg);
+}
+
+.p-tag {
+  padding: 0.25rem 0.75rem !important;
+  border-radius: var(--radius-full) !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  font-size: 0.75rem !important;
+  letter-spacing: 0.05em;
+}
+
+.p-dialog {
+  border-radius: var(--radius-xl) !important;
+  box-shadow: var(--shadow-2xl) !important;
+  border: none !important;
+  overflow: hidden !important;
+}
+
+.p-dialog .p-dialog-header {
+  border-bottom: 1px solid var(--color-border) !important;
+  padding: 1.5rem !important;
+  background-color: var(--color-surface) !important;
+}
+
+.p-dialog .p-dialog-content {
+  padding: 2.5rem 1.5rem !important;
+  background-color: var(--color-surface) !important;
+  color: var(--color-text-primary) !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+.p-dialog .p-dialog-footer {
+  border-top: 1px solid var(--color-border) !important;
+  padding: 1.25rem 1.5rem !important;
+  background-color: var(--color-surface-strong) !important;
+  display: flex !important;
+  justify-content: flex-end !important;
+  gap: 0.75rem !important;
+}
+
+.p-confirm-dialog-message {
+  font-size: 1.125rem !important;
+  line-height: 1.6 !important;
+  margin: 0 !important;
+}
+
+.p-dialog .p-confirm-dialog-icon {
+  font-size: 2.5rem !important;
+  margin-left: 1rem !important;
+  margin-right: 0 !important;
+}
+
+
+*,
+*::before,
+*::after {
+  transition: none !important;
+}
+
+*:not(.pi-spin):not(.p-skeleton) {
+  animation: none !important;
+}

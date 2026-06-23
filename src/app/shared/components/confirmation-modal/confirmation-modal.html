@@ -1,0 +1,33 @@
+<p-dialog 
+  [header]="title" 
+  [(visible)]="visible" 
+  (onHide)="onHide()"
+  [modal]="true" 
+  [style]="{ width: '450px' }" 
+  [draggable]="false" 
+  [resizable]="false">
+  
+  <div class="flex items-center gap-4 py-4">
+    <i class="pi pi-exclamation-triangle text-3xl" [ngClass]="{'text-red-500': severity === 'danger', 'text-yellow-500': severity === 'warn'}"></i>
+    <p class="m-0 text-gray-700 text-lg">{{ message }}</p>
+  </div>
+  
+  <ng-template #footer>
+    <div class="flex justify-end gap-2 mt-4">
+      <p-button 
+        [label]="cancelLabel" 
+        icon="pi pi-times" 
+        [text]="true" 
+        severity="secondary" 
+        (onClick)="onHide()">
+      </p-button>
+      <p-button 
+        [label]="confirmLabel" 
+        icon="pi pi-check" 
+        [severity]="severity" 
+        [loading]="loading"
+        (onClick)="onConfirm()">
+      </p-button>
+    </div>
+  </ng-template>
+</p-dialog>

@@ -1,0 +1,70 @@
+<!-- Sidebar Container -->
+<aside class="sidebar" [class.expanded]="!isCollapsed()" [class.collapsed]="isCollapsed()"
+  [class.mobile-hidden]="!isMobileMenuOpen()" [class.mobile-visible]="isMobileMenuOpen()">
+
+  <!-- Collapse Toggle Button -->
+  <button (click)="toggleCollapse()" class="sidebar__collapse-btn" [class.rotated]="!isCollapsed()">
+    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M15 19l-7-7 7-7" />
+    </svg>
+  </button>
+
+  <!-- Header (Logo) -->
+  <div class="sidebar__header"
+    style="justify-content: center; display: flex; align-items: center; gap: 12px; margin-bottom: 24px;">
+    <div
+      style="width: 40px; height: 40px; background-color: var(--color-primary); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; flex-shrink: 0; box-shadow: var(--shadow-sm);">
+      <i class="pi pi-graduation-cap" style="font-size: 1.25rem;"></i>
+    </div>
+    @if (!isCollapsed()) {
+    <span style="font-size: 1.25rem; font-weight: bold; color: var(--color-text-primary); white-space: nowrap;">تدريب
+      كورسات </span>
+    }
+  </div>
+
+  <!-- Navigation -->
+  <nav class="sidebar__nav">
+    @for (item of sidebarList(); track item.link) {
+    <div class="sidebar__nav-item">
+      <a [routerLink]="item.link" routerLinkActive="active-nav-item" #rla="routerLinkActive" class="sidebar__link"
+        [class.centered]="isCollapsed()">
+
+        <!-- Active Indicator -->
+        @if (rla.isActive && !isCollapsed()) {
+        <div class="sidebar__active-indicator"></div>
+        }
+
+        <!-- Icon -->
+        <div class="sidebar__icon">
+          @if (item.icon) {
+          <app-icon [name]=" item.icon" size="md" />
+          } @else {
+          <app-icon name="table" size="md" />
+          }
+        </div>
+
+        <!-- Label -->
+        <div class="sidebar__label" [class.hidden]="isCollapsed()">
+          <span [class.active-text]="rla.isActive">{{ item.title }}</span>
+        </div>
+      </a>
+    </div>
+    }
+  </nav>
+
+  <!-- User Footer -->
+  <div class="sidebar__footer" [class.centered]="isCollapsed()">
+    <div class="sidebar__logout">
+      <button (click)="logout()" [disabled]="isLoggingOut()">
+        @if (isLoggingOut()) {
+        <i class="pi pi-spin pi-spinner" style="font-size: 1rem;"></i>
+        } @else {
+        <app-icon name="user" size="sm" />
+        }
+        @if (!isCollapsed()) {
+        <span>تسجيل خروج</span>
+        }
+      </button>
+    </div>
+  </div>
+</aside>
